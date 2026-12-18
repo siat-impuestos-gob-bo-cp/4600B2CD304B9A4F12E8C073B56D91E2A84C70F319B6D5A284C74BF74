@@ -23,13 +23,28 @@ if (dropdown) {
     setOpen(!dropdown.classList.contains('open'));
   });
 
+  // Archivos PDF que se descargan según la opción elegida
+  const archivos = {
+    'rollo': 'Factura_21050__3113767__rollo.pdf',
+    'media-pagina': 'Factura_21050__3113767__media.pdf'
+  };
+
   // Opciones: ROLLO / MEDIA PAGINA
   dropdown.querySelectorAll('.download-option').forEach((option) => {
     option.addEventListener('click', () => {
       const formato = option.dataset.formato; // "rollo" o "media-pagina"
+      const archivo = archivos[formato];
       setOpen(false);
-      // Aquí va la acción de descarga según el formato elegido
-      console.log('Formato seleccionado:', formato);
+
+      if (!archivo) return;
+
+      // Crea un enlace temporal y lo clickea para descargar el PDF
+      const link = document.createElement('a');
+      link.href = archivo;
+      link.download = archivo;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     });
   });
 
